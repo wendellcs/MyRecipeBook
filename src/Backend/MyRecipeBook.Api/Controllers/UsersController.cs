@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using MyRecipeBook.Application.UseCases.User.Register;
 using MyRecipeBook.Communication.Requests;
 
 namespace MyRecipeBook.Api.Controllers;
@@ -14,6 +15,10 @@ public class UsersController : ControllerBase
     [HttpPost]
     public IActionResult Register([FromBody] RequestRegisterUserAccountJson request)
     {
+        // Cria uma instância do caso de uso RegisterUserAccountUseCase.
+        var useCase = new RegisterUserAccountUseCase();
+
+        useCase.Execute(request);
 
         // Created() é um método que retorna um status code HTTP 201 (Created) indicando que o recurso foi criado com sucesso.
         return Created();
